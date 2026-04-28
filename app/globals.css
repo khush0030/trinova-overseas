@@ -1121,7 +1121,6 @@ footer {
 }
 [data-tilt].active::after { opacity: 1; }
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
-  [data-tilt] { transform: none !important; transition: none; }
   [data-tilt]::after { display: none; }
 }
 
