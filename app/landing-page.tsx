@@ -1154,7 +1154,7 @@ export default function LandingPage() {
           <div>© 2026 Trinova Overseas. All rights reserved.</div>
           <div>Indore · Madhya Pradesh · India 452 001</div>
         </div>
-        <div className="foot-credit">Built by <a href="https://www.linkedin.com/in/khush007/" target="_blank" rel="noopener noreferrer">Khush Mutha</a>.</div>
+        <div className="foot-credit">Built by <a href="https://khushmutha.com" target="_blank" rel="noopener noreferrer">Khush Mutha</a>.</div>
       </footer>
     </>
   );
