@@ -797,10 +797,41 @@ nav.scrolled { border-bottom-color: var(--line); padding: 0.85rem 2.5rem; }
     padding-bottom: 1rem;
   }
   .map-info-status { grid-column: span 2; justify-self: start; }
-  .city-label { font-size: 15px; stroke-width: 5; }
+  /* SVG text scales with viewBox; bump sizes so labels stay legible on small screens */
+  .city-label { font-size: 28px; stroke-width: 8; }
   .city.origin .city-label,
   .city:hover .city-label,
-  .city.active .city-label { font-size: 16px; }
+  .city.active .city-label { font-size: 30px; }
+  .city .outer { r: 14; }
+  .city .inner { r: 6; }
+  .city.origin .outer { r: 18; }
+  .city.origin .inner { r: 8; }
+  .route { stroke-width: 1.4; }
+  .route.active { stroke-width: 2.4; }
+  .country { stroke-width: 0.8; }
+  .country.india { stroke-width: 1.2; }
+}
+
+@media (max-width: 480px) {
+  .map-section { padding: 4.5rem 0.75rem; }
+  .map-wrap { padding: 1rem; }
+  .map-info {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+  }
+  .map-info-status { grid-column: auto; }
+  .map-info-value { font-size: 1.05rem; }
+  .city-label { font-size: 38px; stroke-width: 10; }
+  .city.origin .city-label,
+  .city:hover .city-label,
+  .city.active .city-label { font-size: 40px; }
+  .city .outer { r: 18; }
+  .city .inner { r: 8; }
+  .city.origin .outer { r: 22; }
+  .city.origin .inner { r: 10; }
+  .country-pill { padding: 0.4rem 0.85rem; font-size: 0.7rem; }
+  .map-legend { gap: 0.85rem 1.5rem; font-size: 0.65rem; }
 }
 
 
