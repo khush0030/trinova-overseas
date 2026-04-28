@@ -343,6 +343,223 @@ export default function LandingPage() {
       while (countryList.firstChild) countryList.removeChild(countryList.firstChild);
     });
 
+    /* ===== SCROLL PROGRESS ===== */
+    const progressEl = document.getElementById("scrollProgress");
+    if (progressEl) {
+      const onScrollProgress = () => {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        const pct = max > 0 ? h.scrollTop / max : 0;
+        progressEl.style.transform = `scaleX(${pct})`;
+      };
+      window.addEventListener("scroll", onScrollProgress, { passive: true });
+      onScrollProgress();
+      cleanups.push(() =>
+        window.removeEventListener("scroll", onScrollProgress)
+      );
+    }
+
+    /* ===== POINTER FEATURES ===== */
+    const isCoarse = window.matchMedia("(pointer: coarse)").matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!isCoarse && !reduceMotion) {
+      /* Custom cursor */
+      const dot = document.getElementById("cursorDot");
+      const ring = document.getElementById("cursorRing");
+      if (dot && ring) {
+        document.documentElement.classList.add("has-cursor");
+        let mx = window.innerWidth / 2;
+        let my = window.innerHeight / 2;
+        let rx = mx;
+        let ry = my;
+        const onMove = (e: MouseEvent) => {
+          mx = e.clientX;
+          my = e.clientY;
+        };
+        const onDown = () => {
+          dot.classList.add("click");
+          ring.classList.add("click");
+        };
+        const onUp = () => {
+          dot.classList.remove("click");
+          ring.classList.remove("click");
+        };
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mousedown", onDown);
+        window.addEventListener("mouseup", onUp);
+        cleanups.push(() => {
+          window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("mousedown", onDown);
+          window.removeEventListener("mouseup", onUp);
+          document.documentElement.classList.remove("has-cursor");
+        });
+
+        let raf = 0;
+        const loop = () => {
+          if (cancelled) return;
+          rx += (mx - rx) * 0.18;
+          ry += (my - ry) * 0.18;
+          dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+          ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+          raf = requestAnimationFrame(loop);
+        };
+        raf = requestAnimationFrame(loop);
+        cleanups.push(() => cancelAnimationFrame(raf));
+
+        const hoverables = document.querySelectorAll<HTMLElement>(
+          "a, button, [data-magnetic], [data-tilt], .country-pill, input, textarea"
+        );
+        const enter = () => {
+          dot.classList.add("hover");
+          ring.classList.add("hover");
+        };
+        const leave = () => {
+          dot.classList.remove("hover");
+          ring.classList.remove("hover");
+        };
+        hoverables.forEach((el) => {
+          el.addEventListener("mouseenter", enter);
+          el.addEventListener("mouseleave", leave);
+        });
+        cleanups.push(() =>
+          hoverables.forEach((el) => {
+            el.removeEventListener("mouseenter", enter);
+            el.removeEventListener("mouseleave", leave);
+          })
+        );
+      }
+
+      /* Magnetic */
+      const magnets = document.querySelectorAll<HTMLElement>("[data-magnetic]");
+      magnets.forEach((el) => {
+        const strength = parseFloat(el.dataset.magnetic || "0.3");
+        const onM = (e: MouseEvent) => {
+          const r = el.getBoundingClientRect();
+          const x = e.clientX - (r.left + r.width / 2);
+          const y = e.clientY - (r.top + r.height / 2);
+          el.classList.add("active");
+          el.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
+        };
+        const onL = () => {
+          el.classList.remove("active");
+          el.style.transform = "";
+        };
+        el.addEventListener("mousemove", onM);
+        el.addEventListener("mouseleave", onL);
+        cleanups.push(() => {
+          el.removeEventListener("mousemove", onM);
+          el.removeEventListener("mouseleave", onL);
+        });
+      });
+
+      /* Tilt */
+      const tilters = document.querySelectorAll<HTMLElement>("[data-tilt]");
+      tilters.forEach((el) => {
+        const max = parseFloat(el.dataset.tilt || "8");
+        const onM = (e: MouseEvent) => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          el.classList.add("active");
+          el.style.setProperty("--tx", `${-py * max}deg`);
+          el.style.setProperty("--ty", `${px * max}deg`);
+          el.style.setProperty("--gx", `${(px + 0.5) * 100}%`);
+          el.style.setProperty("--gy", `${(py + 0.5) * 100}%`);
+        };
+        const onL = () => {
+          el.classList.remove("active");
+          el.style.setProperty("--tx", "0deg");
+          el.style.setProperty("--ty", "0deg");
+        };
+        el.addEventListener("mousemove", onM);
+        el.addEventListener("mouseleave", onL);
+        cleanups.push(() => {
+          el.removeEventListener("mousemove", onM);
+          el.removeEventListener("mouseleave", onL);
+        });
+      });
+
+      /* Card glare */
+      const glares = document.querySelectorAll<HTMLElement>(
+        ".metric, .proc-card, .why-item, .spec-row"
+      );
+      glares.forEach((el) => {
+        const onM = (e: MouseEvent) => {
+          const r = el.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 100;
+          const y = ((e.clientY - r.top) / r.height) * 100;
+          el.style.setProperty("--gx", `${x}%`);
+          el.style.setProperty("--gy", `${y}%`);
+        };
+        el.addEventListener("mousemove", onM);
+        cleanups.push(() => el.removeEventListener("mousemove", onM));
+      });
+
+      /* Hero collage parallax */
+      const heroVisual = document.querySelector<HTMLElement>(".hero-visual");
+      const heroImgs = document.querySelectorAll<HTMLElement>(".hero-img");
+      if (heroVisual && heroImgs.length) {
+        const onH = (e: MouseEvent) => {
+          const r = heroVisual.getBoundingClientRect();
+          const px = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          const py = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          heroVisual.classList.add("parallax-active");
+          heroImgs.forEach((img) => {
+            const depth = parseFloat(img.dataset.depth || "5");
+            const tx = img.style.getPropertyValue("--tx") || "0deg";
+            const ty = img.style.getPropertyValue("--ty") || "0deg";
+            img.style.transform = `perspective(900px) rotateX(${tx}) rotateY(${ty}) translate(${px * depth}px, ${py * depth}px)`;
+          });
+        };
+        const onLeave = () => {
+          heroVisual.classList.remove("parallax-active");
+          heroImgs.forEach((img) => {
+            img.style.transform = "";
+          });
+        };
+        heroVisual.addEventListener("mousemove", onH);
+        heroVisual.addEventListener("mouseleave", onLeave);
+        cleanups.push(() => {
+          heroVisual.removeEventListener("mousemove", onH);
+          heroVisual.removeEventListener("mouseleave", onLeave);
+        });
+      }
+
+      /* Map halo */
+      const mapSvgEl = document.getElementById("mapSvg");
+      if (mapSvgEl) {
+        const onEn = () => mapSvgEl.classList.add("cursor-over");
+        const onLv = () => mapSvgEl.classList.remove("cursor-over");
+        mapSvgEl.addEventListener("mouseenter", onEn);
+        mapSvgEl.addEventListener("mouseleave", onLv);
+        cleanups.push(() => {
+          mapSvgEl.removeEventListener("mouseenter", onEn);
+          mapSvgEl.removeEventListener("mouseleave", onLv);
+        });
+      }
+    }
+
+    /* Ripple */
+    const rippleTargets = document.querySelectorAll<HTMLElement>(
+      ".btn-primary, .btn-secondary, .nav-cta"
+    );
+    rippleTargets.forEach((el) => {
+      const onClick = (e: MouseEvent) => {
+        const r = el.getBoundingClientRect();
+        const ripple = document.createElement("span");
+        ripple.className = "ripple";
+        ripple.style.left = `${e.clientX - r.left}px`;
+        ripple.style.top = `${e.clientY - r.top}px`;
+        el.appendChild(ripple);
+        window.setTimeout(() => ripple.remove(), 700);
+      };
+      el.addEventListener("click", onClick);
+      cleanups.push(() => el.removeEventListener("click", onClick));
+    });
+
     return () => {
       cancelled = true;
       cleanups.forEach((fn) => fn());
@@ -351,6 +568,10 @@ export default function LandingPage() {
 
   return (
     <>
+      <div className="scroll-progress" id="scrollProgress"></div>
+      <div className="cursor-ring" id="cursorRing"></div>
+      <div className="cursor-dot" id="cursorDot"></div>
+
       {/* ==================== NAV ==================== */}
       <nav id="nav">
         <a href="#" className="logo">
@@ -361,8 +582,8 @@ export default function LandingPage() {
           <a href="#product">Product</a>
           <a href="#process">Process</a>
           <a href="#map">Markets</a>
-          <a href="#contact" className="nav-cta">
-            Enquire
+          <a href="#contact" className="nav-cta" data-magnetic="0.4">
+            <span>Enquire</span>
           </a>
         </div>
       </nav>
@@ -384,8 +605,8 @@ export default function LandingPage() {
             to importers worldwide.
           </p>
           <div className="hero-cta">
-            <a href="#contact" className="btn-primary">
-              Request a quote
+            <a href="#contact" className="btn-primary" data-magnetic="0.35">
+              <span>Request a quote</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path
                   d="M1 7H13M13 7L7 1M13 7L7 13"
@@ -394,8 +615,8 @@ export default function LandingPage() {
                 />
               </svg>
             </a>
-            <a href="#product" className="btn-secondary">
-              View specifications
+            <a href="#product" className="btn-secondary" data-magnetic="0.3">
+              <span>View specifications</span>
             </a>
           </div>
           <div className="hero-meta">
@@ -422,16 +643,16 @@ export default function LandingPage() {
           <div className="hero-badge">
             <span className="dot"></span> Harvest Season Live
           </div>
-          <div className="hero-img hero-img-1">
+          <div className="hero-img hero-img-1" data-tilt="6" data-depth="3">
             <img
               src="/assets/farm-tree-1.jpg"
               alt="Bunch of Cavendish G-9 on the tree"
             />
           </div>
-          <div className="hero-img hero-img-2">
+          <div className="hero-img hero-img-2" data-tilt="8" data-depth="6">
             <img src="/assets/hero-bunch.jpg" alt="Hand-sorted Grade A+ bunch" />
           </div>
-          <div className="hero-img hero-img-3">
+          <div className="hero-img hero-img-3" data-tilt="10" data-depth="10">
             <img src="/assets/canopy.jpg" alt="Banana canopy" />
           </div>
         </div>
@@ -526,10 +747,10 @@ export default function LandingPage() {
           </div>
         </div>
         <div className="farm-visual reveal delay-1">
-          <div className="farm-img farm-img-1">
+          <div className="farm-img farm-img-1" data-tilt="6">
             <img src="/assets/farm-tree-2.jpg" alt="Banana bunch on the tree" />
           </div>
-          <div className="farm-img farm-img-2">
+          <div className="farm-img farm-img-2" data-tilt="8">
             <img
               src="/assets/plantation-wide.jpg"
               alt="Wide plantation view"
@@ -600,7 +821,7 @@ export default function LandingPage() {
                 <div className="spec-val">Mundra · INMUN</div>
               </div>
             </div>
-            <div className="specs-photo reveal delay-2">
+            <div className="specs-photo reveal delay-2" data-tilt="6">
               <img
                 src="/assets/product-detail.jpg"
                 alt="Close-up of Cavendish G-9 hands on the plant"
@@ -875,8 +1096,9 @@ export default function LandingPage() {
             <a
               href="mailto:ysbhatia@trinovaoverseas.com"
               className="btn-primary"
+              data-magnetic="0.35"
             >
-              Email Trade Desk
+              <span>Email Trade Desk</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path
                   d="M1 7H13M13 7L7 1M13 7L7 13"
@@ -885,8 +1107,8 @@ export default function LandingPage() {
                 />
               </svg>
             </a>
-            <a href="tel:+918435145000" className="btn-secondary">
-              +91 84351 45000
+            <a href="tel:+918435145000" className="btn-secondary" data-magnetic="0.3">
+              <span>+91 84351 45000</span>
             </a>
           </div>
         </div>
@@ -929,6 +1151,7 @@ export default function LandingPage() {
           <div>© 2026 Trinova Overseas. All rights reserved.</div>
           <div>Indore · Madhya Pradesh · India 452 001</div>
         </div>
+        <div className="foot-credit">Built by <a href="https://www.linkedin.com/in/khush007/" target="_blank" rel="noopener noreferrer">Khush Mutha</a>.</div>
       </footer>
     </>
   );
