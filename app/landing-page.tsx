@@ -185,9 +185,9 @@ export default function LandingPage() {
 
       const label = document.createElementNS(SVG_NS, 'text');
       label.setAttribute('class', 'city-label');
-      label.setAttribute('x', '0');
-      label.setAttribute('y', isOrigin ? '-22' : '-18');
-      label.setAttribute('text-anchor', 'middle');
+      label.setAttribute('x', isOrigin ? '16' : '0');
+      label.setAttribute('y', isOrigin ? '4' : '-18');
+      label.setAttribute('text-anchor', isOrigin ? 'start' : 'middle');
       label.textContent = isOrigin ? 'MUNDRA · INDIA' : c.name.toUpperCase();
       g.appendChild(label);
 
