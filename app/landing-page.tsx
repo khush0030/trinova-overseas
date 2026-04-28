@@ -1094,7 +1094,7 @@ export default function LandingPage() {
           </p>
           <div className="cta-row">
             <a
-              href="mailto:ysbhatia@trinovaoverseas.com"
+              href="mailto:trinovaoverseas1@gmail.com"
               className="btn-primary"
               data-magnetic="0.35"
             >
@@ -1107,8 +1107,8 @@ export default function LandingPage() {
                 />
               </svg>
             </a>
-            <a href="tel:+918435145000" className="btn-secondary" data-magnetic="0.3">
-              <span>+91 84351 45000</span>
+            <a href="tel:+917737782708" className="btn-secondary" data-magnetic="0.3">
+              <span>+91 77377 82708</span>
             </a>
           </div>
         </div>
@@ -1128,11 +1128,14 @@ export default function LandingPage() {
           </div>
           <div className="foot-col">
             <h4>Trade Desk</h4>
-            <a href="mailto:ysbhatia@trinovaoverseas.com">
-              ysbhatia@trinovaoverseas.com
+            <a href="mailto:trinovaoverseas1@gmail.com">
+              trinovaoverseas1@gmail.com
             </a>
-            <a href="tel:+918435145000">+91 84351 45000</a>
-            <p>Y. S. Bhatia · Director</p>
+            <a href="tel:+917737782708">+91 77377 82708</a>
+            <a href="tel:+917225004846">+91 72250 04846</a>
+            <p>Parth Goyal · Director</p>
+            <p>Yashraj Bhatia · Director</p>
+            <p>Hiraniya Dev Singh · Director</p>
           </div>
           <div className="foot-col">
             <h4>Locations</h4>
