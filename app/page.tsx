@@ -1,10 +1,5 @@
+import LandingPage from "./landing-page";
+
 export default function Page() {
-  return (
-    <main>
-      <div className="wrap">
-        <h1>Trinova Overseas</h1>
-        <p>Coming soon.</p>
-      </div>
-    </main>
-  );
+  return <LandingPage />;
 }
