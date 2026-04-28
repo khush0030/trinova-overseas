@@ -840,9 +840,49 @@ export default function LandingPage() {
             <br />
             <em>zero quality drift</em>.
           </h2>
+          <p className="process-sub">
+            Every stage owned, logged, and signed off — from green harvest to reefer discharge.
+          </p>
         </div>
+
+        <div className="phase-track reveal">
+          <div className="phase-node">
+            <span className="phase-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l9-9"/></svg>
+            </span>
+            <div>
+              <div className="phase-label">Harvest</div>
+              <div className="phase-meta">Steps 01 – 04</div>
+            </div>
+          </div>
+          <div className="phase-line"><span></span></div>
+          <div className="phase-node">
+            <span className="phase-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4V11"/><path d="M21 7v10l-9 4"/></svg>
+            </span>
+            <div>
+              <div className="phase-label">Pack &amp; Cool</div>
+              <div className="phase-meta">Steps 05 – 06</div>
+            </div>
+          </div>
+          <div className="phase-line"><span></span></div>
+          <div className="phase-node">
+            <span className="phase-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3 16h18l-2 5H5z"/><path d="M5 13V6h14v7"/><path d="M12 3v3"/></svg>
+            </span>
+            <div>
+              <div className="phase-label">Ship</div>
+              <div className="phase-meta">Steps 07 – 09</div>
+            </div>
+          </div>
+        </div>
+
         <div className="process-grid">
-          <div className="proc-card reveal">
+          <div className="proc-card reveal" data-phase="harvest">
+            <span className="proc-watermark">01</span>
+            <span className="proc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l9-9"/></svg>
+            </span>
             <div className="proc-num">01 / 09</div>
             <h3>Precise green harvest</h3>
             <p>
@@ -850,7 +890,11 @@ export default function LandingPage() {
               crews to lock in 25–30 days of shelf life.
             </p>
           </div>
-          <div className="proc-card reveal delay-1">
+          <div className="proc-card reveal delay-1" data-phase="harvest">
+            <span className="proc-watermark">02</span>
+            <span className="proc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3c4 5 6 8 6 11a6 6 0 1 1-12 0c0-3 2-6 6-11z"/></svg>
+            </span>
             <div className="proc-num">02 / 09</div>
             <h3>De-handing &amp; wash</h3>
             <p>
@@ -858,7 +902,11 @@ export default function LandingPage() {
               for transport to the packhouse.
             </p>
           </div>
-          <div className="proc-card reveal delay-2">
+          <div className="proc-card reveal delay-2" data-phase="harvest">
+            <span className="proc-watermark">03</span>
+            <span className="proc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg>
+            </span>
             <div className="proc-num">03 / 09</div>
             <h3>Hand-sort inspection</h3>
             <p>
@@ -866,7 +914,11 @@ export default function LandingPage() {
               defects. Only Grade A+ moves forward.
             </p>
           </div>
-          <div className="proc-card reveal">
+          <div className="proc-card reveal" data-phase="harvest">
+            <span className="proc-watermark">04</span>
+            <span className="proc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
             <div className="proc-num">04 / 09</div>
             <h3>Sanitisation</h3>
             <p>
@@ -874,7 +926,11 @@ export default function LandingPage() {
               packing begins.
             </p>
           </div>
-          <div className="proc-card reveal delay-1">
+          <div className="proc-card reveal delay-1" data-phase="pack">
+            <span className="proc-watermark">05</span>
+            <span className="proc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4V11"/><path d="M21 7v10l-9 4"/></svg>
+            </span>
             <div className="proc-num">05 / 09</div>
             <h3>5-ply packing</h3>
             <p>
@@ -882,7 +938,11 @@ export default function LandingPage() {
               holes. 5 / 7 / 13.5 / 18 kg options.
             </p>
           </div>
-          <div className="proc-card reveal delay-2">
+          <div className="proc-card reveal delay-2" data-phase="pack">
+            <span className="proc-watermark">06</span>
+            <span className="proc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+            </span>
             <div className="proc-num">06 / 09</div>
             <h3>Pre-cooling</h3>
             <p>
@@ -890,7 +950,11 @@ export default function LandingPage() {
               loading — critical for reefer integrity.
             </p>
           </div>
-          <div className="proc-card reveal">
+          <div className="proc-card reveal" data-phase="ship">
+            <span className="proc-watermark">07</span>
+            <span className="proc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="6" width="18" height="12"/><path d="M7 6v12M12 6v12M17 6v12"/></svg>
+            </span>
             <div className="proc-num">07 / 09</div>
             <h3>Reefer load · Mundra</h3>
             <p>
@@ -898,7 +962,11 @@ export default function LandingPage() {
               sealed under our supervision.
             </p>
           </div>
-          <div className="proc-card reveal delay-1">
+          <div className="proc-card reveal delay-1" data-phase="ship">
+            <span className="proc-watermark">08</span>
+            <span className="proc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+            </span>
             <div className="proc-num">08 / 09</div>
             <h3>9-document pack</h3>
             <p>
@@ -906,7 +974,11 @@ export default function LandingPage() {
               package issued for every shipment.
             </p>
           </div>
-          <div className="proc-card reveal delay-2">
+          <div className="proc-card reveal delay-2" data-phase="ship">
+            <span className="proc-watermark">09</span>
+            <span className="proc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3 16h18l-2 5H5z"/><path d="M5 13V6h14v7"/><path d="M12 3v3"/></svg>
+            </span>
             <div className="proc-num">09 / 09</div>
             <h3>Transit &amp; discharge</h3>
             <p>
@@ -1018,62 +1090,94 @@ export default function LandingPage() {
       {/* ==================== WHY ==================== */}
       <section className="why">
         <div className="why-grid">
-          <div className="reveal">
+          <div className="why-intro reveal">
             <div className="section-label">Why Us</div>
             <h2>
               Direct, accountable, <em>no drift</em>.
             </h2>
+            <div className="why-stamp">
+              <div className="why-stamp-num">05</div>
+              <div className="why-stamp-text">
+                <span>Reasons exporters</span>
+                <span>switch to us</span>
+              </div>
+            </div>
+            <ul className="why-credentials">
+              <li><span className="dot-tick"></span> FSSAI &amp; APEDA registered</li>
+              <li><span className="dot-tick"></span> Owner-operated plantation</li>
+              <li><span className="dot-tick"></span> Direct Mundra reefer load</li>
+            </ul>
           </div>
           <div className="why-list">
-            <div className="why-item reveal">
+            <div className="why-item reveal" data-accent="sage">
+              <div className="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l9-9"/></svg>
+              </div>
               <div className="why-num">01</div>
-              <div>
+              <div className="why-body">
                 <h3>Direct from our farms</h3>
                 <p>
                   We own and operate the plantations. No broker, no
                   intermediary trader. The fruit you receive is the fruit we
                   grew.
                 </p>
+                <span className="why-tag">Vertically integrated</span>
               </div>
             </div>
-            <div className="why-item reveal delay-1">
+            <div className="why-item reveal delay-1" data-accent="gold">
+              <div className="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l2.4 5.5L20 9l-4.4 3.6L17 18l-5-3-5 3 1.4-5.4L4 9l5.6-.5z"/></svg>
+              </div>
               <div className="why-num">02</div>
-              <div>
+              <div className="why-body">
                 <h3>Hand-sorted Grade A+</h3>
                 <p>
                   Every carton hand-sorted for finger length, curvature, finish
                   and calibre. Never machine-graded leftovers.
                 </p>
+                <span className="why-tag">Premium grade</span>
               </div>
             </div>
-            <div className="why-item reveal delay-2">
+            <div className="why-item reveal delay-2" data-accent="sage">
+              <div className="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+              </div>
               <div className="why-num">03</div>
-              <div>
+              <div className="why-body">
                 <h3>Speed to market</h3>
                 <p>
                   Mundra is India&apos;s fastest container port. Container
                   ships within 7–10 days of order; GCC in 4–7 days.
                 </p>
+                <span className="why-tag">7–10 day cycle</span>
               </div>
             </div>
-            <div className="why-item reveal">
+            <div className="why-item reveal" data-accent="gold">
+              <div className="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+              </div>
               <div className="why-num">04</div>
-              <div>
+              <div className="why-body">
                 <h3>Flexible packaging</h3>
                 <p>
                   Bulk wholesale (13.5 / 18 kg) for traders. Retail-ready (5 /
                   7 kg) for hypermarkets. Custom labelling, your brand or ours.
                 </p>
+                <span className="why-tag">Bulk &amp; retail</span>
               </div>
             </div>
-            <div className="why-item reveal delay-1">
+            <div className="why-item reveal delay-1" data-accent="sage">
+              <div className="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg>
+              </div>
               <div className="why-num">05</div>
-              <div>
+              <div className="why-body">
                 <h3>Complete documentation</h3>
                 <p>
                   Full 9-document export pack on every shipment. No missing
                   paperwork. No discharge delays.
                 </p>
+                <span className="why-tag">9-document pack</span>
               </div>
             </div>
           </div>
