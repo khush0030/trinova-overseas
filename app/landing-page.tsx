@@ -621,7 +621,7 @@ export default function LandingPage() {
           </div>
           <div className="hero-meta">
             <div className="hero-meta-item">
-              <div className="hero-meta-num">50+</div>
+              <div className="hero-meta-num">150+</div>
               <div className="hero-meta-label">Acres owned</div>
             </div>
             <div className="hero-meta-item">
@@ -699,7 +699,7 @@ export default function LandingPage() {
           </div>
           <div className="metric">
             <div className="metric-num">
-              <span className="counter" data-target="50" data-suffix="+">
+              <span className="counter" data-target="150" data-suffix="+">
                 0
               </span>
               <span className="unit">acres</span>
