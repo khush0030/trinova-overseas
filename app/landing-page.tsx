@@ -679,23 +679,13 @@ export default function LandingPage() {
         <div className="metrics-grid reveal delay-1">
           <div className="metric live">
             <div className="metric-num">
-              <span className="counter" data-target="2847500">
+              <span className="counter" data-target="1425600">
                 0
               </span>
               <span className="unit">kg</span>
             </div>
             <div className="metric-label">Produce Harvested · 2026</div>
             <div className="metric-context">growing every harvest</div>
-          </div>
-          <div className="metric live">
-            <div className="metric-num">
-              <span className="counter" data-target="1962400">
-                0
-              </span>
-              <span className="unit">kg</span>
-            </div>
-            <div className="metric-label">Exported This Year</div>
-            <div className="metric-context">across 8 countries</div>
           </div>
           <div className="metric">
             <div className="metric-num">
