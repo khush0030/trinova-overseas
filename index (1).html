@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trinova Overseas — Premium Indian G-9 Bananas · Farm to Port</title>
+<meta name="description" content="Direct Indian exporter of premium Cavendish G-9 bananas. From the Nimar belt of Madhya Pradesh to international markets. FSSAI & APEDA certified." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f4efe6;
+    --bg-soft: #ede5d4;
+    --bg-cream: #faf6ec;
+    --sage: #8a9a7b;
+    --sage-deep: #5d6e51;
+    --sage-soft: #c5cfb5;
+    --sage-pale: #dfe5d2;
+    --moss: #3d4a35;
+    --ink: #2a2e26;
+    --ink-soft: #4a4e44;
+    --gold: #b89968;
+    --gold-soft: #d4b889;
+    --line: #d4c9b3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 400; line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ================ NAV ================ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.25rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(244, 239, 230, 0.82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, padding .3s;
+  }
+  nav.scrolled { border-bottom-color: var(--line); padding: 0.85rem 2.5rem; }
+  .logo { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 500; letter-spacing: 0.01em; color: var(--ink); }
+  .logo span { color: var(--sage-deep); font-style: italic; font-weight: 400; }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; font-size: 0.85rem; letter-spacing: 0.04em; }
+  .nav-links a { color: var(--ink-soft); transition: color .2s; }
+  .nav-links a:hover { color: var(--moss); }
+  .nav-cta {
+    background: var(--moss); color: var(--bg-cream) !important;
+    padding: 0.65rem 1.4rem; border-radius: 100px;
+    font-size: 0.8rem; letter-spacing: 0.05em; transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--ink); }
+  @media (max-width: 720px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 0; }
+    .nav-links a:not(.nav-cta) { display: none; }
+  }
+
+  /* ================ HERO ================ */
+  .hero {
+    min-height: 100vh; padding: 8rem 2.5rem 4rem;
+    display: grid; grid-template-columns: 1.15fr 1fr;
+    gap: 4rem; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    top: -10%; right: -15%; width: 55%; height: 75%;
+    background: radial-gradient(ellipse, var(--sage-pale) 0%, transparent 65%);
+    opacity: 0.7; z-index: 0;
+  }
+  .hero::after {
+    content: ''; position: absolute;
+    bottom: -20%; left: -10%; width: 45%; height: 60%;
+    background: radial-gradient(ellipse, var(--bg-cream) 0%, transparent 65%);
+    opacity: 0.6; z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 2; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--sage-deep); margin-bottom: 1.75rem;
+    opacity: 0; animation: fadeUp .9s .1s forwards ease;
+  }
+  .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--sage-deep); }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: clamp(2.5rem, 5.8vw, 5rem);
+    line-height: 0.98; letter-spacing: -0.035em;
+    color: var(--ink); margin-bottom: 1.75rem;
+    opacity: 0; animation: fadeUp 1s .25s forwards ease;
+  }
+  .hero h1 em { font-style: italic; color: var(--sage-deep); font-weight: 400; }
+  .hero h1 .accent { display: inline-block; position: relative; }
+  .hero h1 .accent::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0.05em;
+    height: 0.14em; background: var(--gold); opacity: 0.45;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem; color: var(--ink-soft); max-width: 480px;
+    line-height: 1.75; margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 1s .4s forwards ease;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 1s .55s forwards ease;
+  }
+  .btn-primary, .btn-secondary {
+    padding: 0.95rem 2rem; border-radius: 100px;
+    font-size: 0.85rem; letter-spacing: 0.05em;
+    transition: all .25s; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: 'Inter', sans-serif;
+    border: none;
+  }
+  .btn-primary { background: var(--moss); color: var(--bg-cream); }
+  .btn-primary:hover { background: var(--ink); transform: translateY(-2px); }
+  .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn-secondary:hover { border-color: var(--moss); background: var(--bg-soft); }
+  .btn-primary svg { transition: transform .2s; }
+  .btn-primary:hover svg { transform: translateX(3px); }
+
+  .hero-meta {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem; border-top: 1px solid var(--line);
+    opacity: 0; animation: fadeUp 1s .7s forwards ease;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+  .hero-meta-num {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-size: 1.6rem; color: var(--ink); letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .hero-meta-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft);
+  }
+
+  /* Hero visual: collage of real photos */
+  .hero-visual {
+    position: relative; height: 70vh; min-height: 520px;
+    z-index: 1;
+    opacity: 0; animation: fadeIn 1.4s .5s forwards ease;
+  }
+  .hero-img {
+    position: absolute; overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(61, 74, 53, 0.35);
+  }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-img-1 {
+    top: 0; left: 8%; width: 62%; height: 78%;
+    border-radius: 220px;
+    animation: float 9s ease-in-out infinite;
+  }
+  .hero-img-2 {
+    bottom: 4%; right: 0; width: 48%; height: 42%;
+    border-radius: 50%;
+    border: 8px solid var(--bg);
+    animation: float 7s ease-in-out infinite reverse;
+    z-index: 2;
+  }
+  .hero-img-3 {
+    top: 10%; right: 5%; width: 22%; height: 22%;
+    border-radius: 50%;
+    border: 6px solid var(--bg);
+    animation: float 8s 1s ease-in-out infinite;
+    z-index: 3;
+  }
+
+  .hero-badge {
+    position: absolute; top: 4%; left: -2%;
+    background: var(--bg-cream); padding: 0.7rem 1.1rem;
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--moss); border: 1px solid var(--line);
+    box-shadow: 0 12px 28px -8px rgba(0,0,0,0.1);
+    z-index: 5;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .hero-badge .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--sage-deep);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 2rem; }
+    .hero-visual { height: 60vh; min-height: 420px; order: -1; }
+    .hero-meta { gap: 1.5rem; }
+  }
+
+  /* ================ METRICS ================ */
+  .metrics {
+    padding: 7rem 2.5rem;
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .metrics-head {
+    max-width: 1280px; margin: 0 auto 4.5rem;
+    display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; align-items: end;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage-deep); margin-bottom: 1rem;
+  }
+  .section-label::before { content: '— '; }
+  .metrics h2 {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .metrics h2 em { font-style: italic; color: var(--sage-deep); }
+  .metrics-intro {
+    color: var(--ink-soft); font-size: 1rem; line-height: 1.75;
+    max-width: 480px;
+  }
+
+  .metrics-grid {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--bg-cream);
+    border: 1px solid var(--line);
+  }
+  .metric {
+    padding: 3rem 2rem; position: relative;
+    border-right: 1px solid var(--line);
+    transition: background .3s;
+  }
+  .metric:last-child { border-right: none; }
+  .metric:hover { background: var(--bg); }
+
+  .metric-num {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    line-height: 1; letter-spacing: -0.04em;
+    color: var(--ink); display: flex; align-items: baseline; gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .metric-num .unit {
+    font-size: 0.38em; color: var(--sage-deep);
+    font-style: italic; font-weight: 400;
+    letter-spacing: 0;
+  }
+  .metric-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-soft); margin-top: 1.25rem;
+    border-top: 1px solid var(--line); padding-top: 1rem;
+  }
+  .metric-context {
+    font-size: 0.85rem; color: var(--sage-deep); margin-top: 0.5rem;
+    font-style: italic;
+  }
+  .metric.live::after {
+    content: 'LIVE'; position: absolute; top: 1.25rem; right: 1.25rem;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.18em; color: var(--moss);
+    padding: 0.2rem 0.45rem; border: 1px solid var(--moss); border-radius: 3px;
+  }
+
+  @media (max-width: 920px) {
+    .metrics { padding: 5rem 1.5rem; }
+    .metrics-head { grid-template-columns: 1fr; gap: 1.5rem; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .metric:nth-child(2) { border-right: none; }
+    .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 540px) {
+    .metrics-grid { grid-template-columns: 1fr; }
+    .metric { border-right: none; border-bottom: 1px solid var(--line); }
+    .metric:last-child { border-bottom: none; }
+  }
+
+  /* ================ FARM ================ */
+  .farm {
+    padding: 8rem 2.5rem;
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.05fr; gap: 5rem; align-items: center;
+  }
+  .farm-text h2 {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.05;
+    letter-spacing: -0.025em; margin-bottom: 2rem;
+  }
+  .farm-text h2 em { font-style: italic; color: var(--sage-deep); }
+  .farm-text p {
+    color: var(--ink-soft); margin-bottom: 1.25rem; font-size: 1.02rem; line-height: 1.8;
+  }
+  .farm-quote {
+    margin-top: 2.5rem; padding: 1.75rem 2rem;
+    border-left: 2px solid var(--gold);
+    background: var(--bg-soft);
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 1.15rem; color: var(--ink); line-height: 1.5;
+  }
+
+  .farm-visual { position: relative; height: 620px; }
+  .farm-img {
+    position: absolute; overflow: hidden;
+    box-shadow: 0 25px 50px -15px rgba(61, 74, 53, 0.25);
+    border-radius: 6px;
+  }
+  .farm-img img { width: 100%; height: 100%; object-fit: cover; }
+  .farm-img-1 { top: 0; left: 0; width: 70%; height: 62%; }
+  .farm-img-2 {
+    bottom: 0; right: 0; width: 58%; height: 50%;
+    border: 6px solid var(--bg);
+  }
+
+  .farm-tag {
+    position: absolute; top: 56%; left: 0;
+    background: var(--bg-cream);
+    padding: 1.1rem 1.4rem; border-radius: 6px;
+    box-shadow: 0 16px 32px -10px rgba(0,0,0,0.12);
+    z-index: 3;
+  }
+  .farm-tag-num {
+    font-family: 'Fraunces', serif; font-size: 1.7rem;
+    color: var(--moss); display: block; line-height: 1; font-weight: 400;
+  }
+  .farm-tag-label {
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.66rem;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    margin-top: 0.4rem; display: block;
+  }
+
+  @media (max-width: 920px) {
+    .farm { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+    .farm-visual { height: 480px; }
+  }
+
+  /* ================ SPECS ================ */
+  .specs {
+    padding: 7rem 2.5rem;
+    background: var(--moss);
+    color: var(--bg-cream);
+    position: relative; overflow: hidden;
+  }
+  .specs::before {
+    content: ''; position: absolute;
+    top: 0; right: 0; width: 50%; height: 100%;
+    background: radial-gradient(circle at top right, rgba(184, 153, 104, 0.18), transparent 65%);
+    pointer-events: none;
+  }
+  .specs-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
+  .specs-head {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    margin-bottom: 4rem; align-items: end;
+  }
+  .specs .section-label { color: var(--sage-soft); }
+  .specs h2 {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .specs h2 em { font-style: italic; color: var(--gold-soft); }
+  .specs-tagline {
+    font-size: 1rem; line-height: 1.75; color: rgba(250, 246, 236, 0.7);
+    max-width: 460px; justify-self: end;
+  }
+
+  .specs-layout {
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem;
+    align-items: start;
+  }
+
+  .specs-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(250, 246, 236, 0.15);
+  }
+  .spec-row {
+    padding: 1.75rem 1.5rem;
+    border-bottom: 1px solid rgba(250, 246, 236, 0.15);
+    border-right: 1px solid rgba(250, 246, 236, 0.15);
+    transition: background .25s;
+  }
+  .spec-row:nth-child(3n) { border-right: none; }
+  .spec-row:hover { background: rgba(250, 246, 236, 0.04); }
+  .spec-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--sage-soft); margin-bottom: 0.6rem;
+  }
+  .spec-val {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: 1.35rem; color: var(--bg-cream); letter-spacing: -0.01em;
+  }
+
+  .specs-photo {
+    border-radius: 8px; overflow: hidden;
+    aspect-ratio: 3 / 4;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.4);
+  }
+  .specs-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  @media (max-width: 920px) {
+    .specs-head { grid-template-columns: 1fr; gap: 1rem; }
+    .specs-tagline { justify-self: start; }
+    .specs-layout { grid-template-columns: 1fr; }
+    .specs-photo { aspect-ratio: 16 / 10; max-height: 400px; }
+  }
+  @media (max-width: 600px) {
+    .specs-grid { grid-template-columns: 1fr 1fr; }
+    .spec-row:nth-child(3n) { border-right: 1px solid rgba(250, 246, 236, 0.15); }
+    .spec-row:nth-child(2n) { border-right: none; }
+  }
+
+  /* ================ PROCESS ================ */
+  .process { padding: 8rem 2.5rem; max-width: 1280px; margin: 0 auto; }
+  .process-head { text-align: center; margin-bottom: 5rem; }
+  .process-head h2 {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.05;
+    letter-spacing: -0.025em; margin-top: 0.75rem;
+  }
+  .process-head h2 em { font-style: italic; color: var(--sage-deep); }
+  .process-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+  }
+  .proc-card {
+    padding: 2.5rem 2rem;
+    background: var(--bg-cream);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+    position: relative;
+  }
+  .proc-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -16px rgba(0,0,0,0.1);
+    border-color: var(--sage);
+  }
+  .proc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem; color: var(--gold);
+    margin-bottom: 1.25rem; letter-spacing: 0.08em;
+  }
+  .proc-card h3 {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-size: 1.35rem; color: var(--ink);
+    margin-bottom: 0.75rem; letter-spacing: -0.01em;
+  }
+  .proc-card p { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.65; }
+
+  @media (max-width: 920px) { .process { padding: 5rem 1.5rem; } .process-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .process-grid { grid-template-columns: 1fr; } }
+
+  /* ================ MAP ================ */
+  .map-section {
+    padding: 7rem 2.5rem;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+    position: relative; overflow: hidden;
+  }
+  .map-head { max-width: 1280px; margin: 0 auto 3rem; text-align: center; }
+  .map-head h2 {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.05;
+    letter-spacing: -0.025em; margin-top: 0.75rem;
+  }
+  .map-head h2 em { font-style: italic; color: var(--sage-deep); }
+  .map-head p {
+    color: var(--ink-soft); max-width: 580px; margin: 1.5rem auto 0;
+    font-size: 1rem; line-height: 1.7;
+  }
+
+  .map-wrap {
+    max-width: 1280px; margin: 0 auto;
+    background: var(--bg-cream);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 30px 60px -20px rgba(61, 74, 53, 0.15);
+    position: relative;
+  }
+
+  .map-info {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 2rem;
+    align-items: center;
+    padding: 1rem 1.5rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1.5rem;
+  }
+  .map-info-block { display: flex; flex-direction: column; gap: 0.25rem; }
+  .map-info-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage-deep);
+  }
+  .map-info-value {
+    font-family: 'Fraunces', serif; font-size: 1.25rem;
+    color: var(--ink); font-weight: 400;
+    transition: color .3s;
+  }
+  .map-info-value.transit { color: var(--moss); }
+
+  .map-svg-wrap {
+    width: 100%; aspect-ratio: 16 / 9;
+    position: relative;
+  }
+  .map-svg-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+  .country-list {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-top: 1.75rem; justify-content: center;
+  }
+  .country-pill {
+    padding: 0.5rem 1.05rem;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.76rem; letter-spacing: 0.05em;
+    color: var(--ink-soft); cursor: pointer;
+    transition: all .25s;
+  }
+  .country-pill:hover { border-color: var(--sage-deep); color: var(--moss); }
+  .country-pill.active {
+    background: var(--moss); color: var(--bg-cream); border-color: var(--moss);
+  }
+
+  .map-legend {
+    display: flex; gap: 2rem; align-items: center;
+    margin-top: 1.5rem; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.06em;
+    color: var(--ink-soft); flex-wrap: wrap;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.5rem; }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .legend-dot.origin { background: var(--gold); box-shadow: 0 0 0 3px rgba(184, 153, 104, 0.25); }
+  .legend-dot.dest { background: var(--moss); }
+  .legend-line {
+    width: 28px; border-top: 1.5px dashed var(--sage-deep);
+  }
+
+  /* SVG map elements */
+  .land { fill: var(--sage-pale); opacity: 0.7; stroke: var(--sage-soft); stroke-width: 0.8; }
+  .india-land { fill: var(--sage-soft); opacity: 0.95; stroke: var(--sage); stroke-width: 1; }
+  .grid-line { stroke: var(--line); stroke-width: 0.5; opacity: 0.5; }
+
+  .city-dot { cursor: pointer; }
+  .city-dot circle { transition: r .3s, opacity .3s; }
+  .city-dot .pulse { transform-origin: center; opacity: 0; }
+  .city-dot:hover .outer, .city-dot.active .outer { r: 13; opacity: 0.5; }
+  .city-dot:hover .inner, .city-dot.active .inner { r: 5.5; }
+  .city-dot.active .pulse { animation: pulseRing 2s ease-out infinite; }
+
+  @keyframes pulseRing {
+    0% { r: 5; opacity: 0.6; }
+    100% { r: 22; opacity: 0; }
+  }
+
+  .city-label {
+    font-family: 'Inter', sans-serif; font-size: 9.5px;
+    fill: var(--ink); letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500; pointer-events: none;
+    opacity: 0; transition: opacity .3s;
+  }
+  .city-dot:hover .city-label, .city-dot.active .city-label { opacity: 1; }
+  .city-dot.origin .city-label { opacity: 1; }
+
+  .route-line {
+    fill: none; stroke: var(--sage-deep); stroke-width: 1;
+    stroke-dasharray: 4 5; opacity: 0;
+    transition: opacity .35s, stroke-width .35s, stroke .35s;
+  }
+  .route-line.visible { opacity: 0.4; }
+  .route-line.active { opacity: 1; stroke: var(--moss); stroke-width: 1.5; }
+
+  #plane {
+    fill: var(--gold);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    transition: opacity .3s;
+  }
+
+  @media (max-width: 720px) {
+    .map-section { padding: 5rem 1rem; }
+    .map-wrap { padding: 1.25rem; }
+    .map-info { grid-template-columns: 1fr 1fr; gap: 1rem; padding: 0 0 1rem; }
+    .map-info-block:last-child { grid-column: span 2; }
+    .city-label { font-size: 11px; }
+  }
+
+  /* ================ WHY ================ */
+  .why { padding: 8rem 2.5rem; max-width: 1280px; margin: 0 auto; }
+  .why-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; }
+  .why h2 {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .why h2 em { font-style: italic; color: var(--sage-deep); }
+  .why-list { display: grid; gap: 1rem; }
+  .why-item {
+    padding: 1.75rem 2rem; border: 1px solid var(--line);
+    background: var(--bg-cream); border-radius: 6px;
+    display: grid; grid-template-columns: auto 1fr; gap: 1.5rem;
+    align-items: start;
+    transition: all .3s;
+  }
+  .why-item:hover {
+    border-color: var(--sage-deep);
+    transform: translateX(4px);
+    background: var(--bg);
+  }
+  .why-num {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--gold); font-size: 0.85rem;
+    padding-top: 0.3rem;
+  }
+  .why-item h3 {
+    font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.2rem;
+    color: var(--ink); margin-bottom: 0.4rem; letter-spacing: -0.01em;
+  }
+  .why-item p { color: var(--ink-soft); font-size: 0.9rem; line-height: 1.65; }
+
+  @media (max-width: 920px) {
+    .why-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .why { padding: 5rem 1.5rem; }
+  }
+
+  /* ================ CTA ================ */
+  .cta-section {
+    padding: 7rem 2.5rem;
+    background: var(--bg-cream);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute;
+    top: -30%; left: 50%; width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--sage-pale), transparent 60%);
+    transform: translateX(-50%);
+    opacity: 0.5; pointer-events: none;
+  }
+  .cta-inner { max-width: 700px; margin: 0 auto; position: relative; }
+  .cta-section h2 {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05;
+    letter-spacing: -0.025em; margin-bottom: 1.5rem;
+  }
+  .cta-section h2 em { font-style: italic; color: var(--sage-deep); }
+  .cta-section p { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.75; margin-bottom: 2.5rem; }
+  .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ================ FOOTER ================ */
+  footer {
+    background: var(--ink);
+    color: var(--bg-soft);
+    padding: 5rem 2.5rem 2rem;
+  }
+  .foot-grid {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem; padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(244, 239, 230, 0.1);
+  }
+  .foot-brand .logo { color: var(--bg-cream); font-size: 1.5rem; }
+  .foot-brand .logo span { color: var(--sage-soft); }
+  .foot-brand p {
+    color: rgba(244, 239, 230, 0.55); font-size: 0.88rem;
+    line-height: 1.75; margin-top: 1rem; max-width: 320px;
+  }
+  .foot-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage-soft); margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+  .foot-col a, .foot-col p {
+    display: block; color: rgba(244, 239, 230, 0.65);
+    font-size: 0.88rem; margin-bottom: 0.6rem; transition: color .2s;
+  }
+  .foot-col a:hover { color: var(--bg-cream); }
+  .foot-bottom {
+    max-width: 1280px; margin: 2rem auto 0;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    color: rgba(244, 239, 230, 0.4);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.08em;
+  }
+  @media (max-width: 920px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .foot-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal.delay-1 { transition-delay: .1s; }
+  .reveal.delay-2 { transition-delay: .2s; }
+  .reveal.delay-3 { transition-delay: .3s; }
+
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav id="nav">
+  <a href="#" class="logo">Trinova <span>overseas</span></a>
+  <div class="nav-links">
+    <a href="#farm">Farm</a>
+    <a href="#product">Product</a>
+    <a href="#process">Process</a>
+    <a href="#map">Markets</a>
+    <a href="#contact" class="nav-cta">Enquire</a>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Indore · Madhya Pradesh · India</div>
+    <h1>
+      Premium Indian<br>
+      <em>Cavendish G-9</em><br>
+      <span class="accent">bananas</span>, farm to port.
+    </h1>
+    <p class="hero-sub">
+      Direct from our own plantations in the Nimar belt — hand-sorted,
+      Grade A+, FSSAI &amp; APEDA certified. Loaded weekly from Mundra
+      to importers worldwide.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">
+        Request a quote
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+      <a href="#product" class="btn-secondary">View specifications</a>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">50+</div>
+        <div class="hero-meta-label">Acres owned</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">18 MT</div>
+        <div class="hero-meta-label">Per reefer</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">4–7 days</div>
+        <div class="hero-meta-label">to GCC ports</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">25–30</div>
+        <div class="hero-meta-label">Days shelf life</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-badge"><span class="dot"></span> Harvest Season Live</div>
+    <div class="hero-img hero-img-1">
+      <img src="assets/farm-tree-1.jpg" alt="Bunch of Cavendish G-9 on the tree" />
+    </div>
+    <div class="hero-img hero-img-2">
+      <img src="assets/hero-bunch.jpg" alt="Hand-sorted Grade A+ bunch" />
+    </div>
+    <div class="hero-img hero-img-3">
+      <img src="assets/canopy.jpg" alt="Banana canopy" />
+    </div>
+  </div>
+</section>
+
+<!-- ==================== METRICS ==================== -->
+<section class="metrics">
+  <div class="metrics-head reveal">
+    <div>
+      <div class="section-label">Live Numbers</div>
+      <h2>From <em>Indian soil</em><br>to the world's tables.</h2>
+    </div>
+    <p class="metrics-intro">
+      Every figure below ticks in real time as you read.
+      Our scale isn't a footnote — it's the reason buyers in eight
+      countries trust us with weekly shipments.
+    </p>
+  </div>
+
+  <div class="metrics-grid reveal delay-1">
+    <div class="metric live">
+      <div class="metric-num"><span class="counter" data-target="2847500">0</span><span class="unit">kg</span></div>
+      <div class="metric-label">Produce Harvested · 2026</div>
+      <div class="metric-context">growing every harvest</div>
+    </div>
+    <div class="metric live">
+      <div class="metric-num"><span class="counter" data-target="1962400">0</span><span class="unit">kg</span></div>
+      <div class="metric-label">Exported This Year</div>
+      <div class="metric-context">across 8 countries</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num"><span class="counter" data-target="50" data-suffix="+">0</span><span class="unit">acres</span></div>
+      <div class="metric-label">Owned Plantations</div>
+      <div class="metric-context">Nimar belt, MP</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num"><span class="counter" data-target="18">0</span><span class="unit">MT/reefer</span></div>
+      <div class="metric-label">Per 20ft Container</div>
+      <div class="metric-context">13–14°C continuous</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FARM ==================== -->
+<section class="farm" id="farm">
+  <div class="farm-text reveal">
+    <div class="section-label">Our Plantations</div>
+    <h2>From the <em>Nimar belt</em><br>of Madhya Pradesh.</h2>
+    <p>
+      Our plantations lie in Barwani district, on the fertile black-cotton
+      soil along the Narmada river. The combination of mineral-rich earth,
+      abundant irrigation, and minimal pest pressure produces some of India's
+      largest, sweetest, longest-shelf-life Cavendish.
+    </p>
+    <p>
+      Every plant is tissue-culture Grand Naine — uniform finger length,
+      predictable bunch weight, clean disease history. Drip irrigation across
+      the estate. Resident agronomists supervising pruning, propping, and
+      harvest timing.
+    </p>
+    <div class="farm-quote">
+      "Every carton, every container, every shipment — direct from soil we tend ourselves."
+    </div>
+  </div>
+  <div class="farm-visual reveal delay-1">
+    <div class="farm-img farm-img-1">
+      <img src="assets/farm-tree-2.jpg" alt="Banana bunch on the tree" />
+    </div>
+    <div class="farm-img farm-img-2">
+      <img src="assets/plantation-wide.jpg" alt="Wide plantation view" />
+    </div>
+    <div class="farm-tag">
+      <span class="farm-tag-num">25–30</span>
+      <span class="farm-tag-label">days shelf life</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SPECS ==================== -->
+<section class="specs" id="product">
+  <div class="specs-inner">
+    <div class="specs-head reveal">
+      <div>
+        <div class="section-label">Cavendish G-9</div>
+        <h2>Hand-sorted,<br><em>export grade</em>.</h2>
+      </div>
+      <p class="specs-tagline">
+        Each hand is photographed at packhouse before loading. Each carton
+        is sealed under direct supervision. Each container is logged at 13–14°C
+        for the full transit.
+      </p>
+    </div>
+
+    <div class="specs-layout">
+      <div class="specs-grid reveal delay-1">
+        <div class="spec-row"><div class="spec-key">Variety</div><div class="spec-val">Grand Naine</div></div>
+        <div class="spec-row"><div class="spec-key">HS Code</div><div class="spec-val">0803 9010</div></div>
+        <div class="spec-row"><div class="spec-key">Grade</div><div class="spec-val">Export A+</div></div>
+        <div class="spec-row"><div class="spec-key">Origin</div><div class="spec-val">Madhya Pradesh</div></div>
+        <div class="spec-row"><div class="spec-key">Finger Length</div><div class="spec-val">18 – 24 cm</div></div>
+        <div class="spec-row"><div class="spec-key">Colour</div><div class="spec-val">Natural Green</div></div>
+        <div class="spec-row"><div class="spec-key">Carton Weight</div><div class="spec-val">5 / 7 / 13.5 / 18 kg</div></div>
+        <div class="spec-row"><div class="spec-key">Shelf Life</div><div class="spec-val">25 – 30 days</div></div>
+        <div class="spec-row"><div class="spec-key">Loading Port</div><div class="spec-val">Mundra · INMUN</div></div>
+      </div>
+      <div class="specs-photo reveal delay-2">
+        <img src="assets/product-detail.jpg" alt="Close-up of Cavendish G-9 hands on the plant" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROCESS ==================== -->
+<section class="process" id="process">
+  <div class="process-head reveal">
+    <div class="section-label">Farm to Container</div>
+    <h2>Nine steps,<br><em>zero quality drift</em>.</h2>
+  </div>
+  <div class="process-grid">
+    <div class="proc-card reveal"><div class="proc-num">01 / 09</div><h3>Precise green harvest</h3><p>Hands cut at colour 1–2 — deep green, full calibre — by trained crews to lock in 25–30 days of shelf life.</p></div>
+    <div class="proc-card reveal delay-1"><div class="proc-num">02 / 09</div><h3>De-handing &amp; wash</h3><p>Latex removed in shaded de-handing tanks. Hands cleaned and crated for transport to the packhouse.</p></div>
+    <div class="proc-card reveal delay-2"><div class="proc-num">03 / 09</div><h3>Hand-sort inspection</h3><p>Every hand inspected for finger count, length, curvature, finish, defects. Only Grade A+ moves forward.</p></div>
+    <div class="proc-card reveal"><div class="proc-num">04 / 09</div><h3>Sanitisation</h3><p>Sanitising rinse to control fungal load. Cut crown sealed before packing begins.</p></div>
+    <div class="proc-card reveal delay-1"><div class="proc-num">05 / 09</div><h3>5-ply packing</h3><p>Packed in food-grade lined corrugated cartons with 16 ventilation holes. 5 / 7 / 13.5 / 18 kg options.</p></div>
+    <div class="proc-card reveal delay-2"><div class="proc-num">06 / 09</div><h3>Pre-cooling</h3><p>Cartons brought to 13–14°C in dedicated chambers before container loading — critical for reefer integrity.</p></div>
+    <div class="proc-card reveal"><div class="proc-num">07 / 09</div><h3>Reefer load · Mundra</h3><p>Air-flow stowage pattern, electronic logger inside container, sealed under our supervision.</p></div>
+    <div class="proc-card reveal delay-1"><div class="proc-num">08 / 09</div><h3>9-document pack</h3><p>BL, Phyto, COO, FSSAI, APEDA, temperature log — full export package issued for every shipment.</p></div>
+    <div class="proc-card reveal delay-2"><div class="proc-num">09 / 09</div><h3>Transit &amp; discharge</h3><p>Mundra to GCC ports in 4–7 days. Continuous 13–14°C reefer monitoring through to your port.</p></div>
+  </div>
+</section>
+
+<!-- ==================== MAP ==================== -->
+<section class="map-section" id="map">
+  <div class="map-head reveal">
+    <div class="section-label">Where We Ship</div>
+    <h2>From Mundra,<br><em>across the world</em>.</h2>
+    <p>Weekly direct reefer service operated by Maersk, CMA CGM, and MSC.
+       Hover or tap a destination to trace its route.</p>
+  </div>
+
+  <div class="map-wrap reveal delay-1">
+    <div class="map-info">
+      <div class="map-info-block">
+        <div class="map-info-label">Origin</div>
+        <div class="map-info-value">Mundra · INMUN</div>
+      </div>
+      <div class="map-info-block">
+        <div class="map-info-label">Currently tracking</div>
+        <div class="map-info-value" id="infoCity">Fujairah · UAE</div>
+      </div>
+      <div class="map-info-block">
+        <div class="map-info-label">Transit time</div>
+        <div class="map-info-value transit" id="infoTransit">4–6 days</div>
+      </div>
+    </div>
+
+    <div class="map-svg-wrap">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-label="Export route map from Mundra to global destinations">
+        <!-- Grid lines -->
+        <g>
+          <line class="grid-line" x1="0" y1="180" x2="1280" y2="180"/>
+          <line class="grid-line" x1="0" y1="360" x2="1280" y2="360"/>
+          <line class="grid-line" x1="0" y1="540" x2="1280" y2="540"/>
+          <line class="grid-line" x1="320" y1="0" x2="320" y2="720"/>
+          <line class="grid-line" x1="640" y1="0" x2="640" y2="720"/>
+          <line class="grid-line" x1="960" y1="0" x2="960" y2="720"/>
+        </g>
+
+        <!-- Stylized landmasses -->
+        <!-- Europe (top-left) -->
+        <path class="land" d="M 220 130 Q 280 100 360 110 Q 430 115 480 145 Q 510 175 495 215 Q 470 250 410 255 Q 340 260 280 240 Q 230 215 215 175 Q 205 145 220 130 Z"/>
+        <!-- Africa (left-mid) -->
+        <path class="land" d="M 280 280 Q 360 270 430 290 Q 480 310 500 360 Q 510 430 480 510 Q 450 580 400 605 Q 345 615 305 580 Q 270 535 265 470 Q 260 380 270 320 Q 275 295 280 280 Z"/>
+        <!-- Middle East / Arabia -->
+        <path class="land" d="M 510 320 Q 580 300 640 320 Q 690 345 705 400 Q 700 460 660 495 Q 605 520 560 505 Q 520 480 510 430 Q 500 380 510 320 Z"/>
+        <!-- Iran / Caspian (bridge to India) -->
+        <path class="land" d="M 700 270 Q 770 250 830 270 Q 870 295 870 335 Q 855 370 810 380 Q 760 385 720 370 Q 695 345 690 310 Q 690 285 700 270 Z"/>
+        <!-- India / South Asia -->
+        <path class="india-land" d="M 850 300 Q 905 285 955 305 Q 1000 325 1015 365 Q 1015 415 985 460 Q 950 510 915 530 Q 885 525 870 480 Q 855 435 850 390 Q 845 340 850 300 Z"/>
+        <!-- SE Asia -->
+        <path class="land" d="M 1030 350 Q 1085 340 1135 360 Q 1175 385 1180 425 Q 1170 465 1130 480 Q 1085 485 1050 465 Q 1025 440 1025 405 Q 1025 375 1030 350 Z"/>
+        <!-- China hint (top right) -->
+        <path class="land" d="M 1010 200 Q 1080 180 1160 200 Q 1220 220 1235 265 Q 1230 310 1190 330 Q 1130 340 1075 325 Q 1025 305 1010 270 Q 1000 230 1010 200 Z"/>
+
+        <!-- Routes (built by JS) -->
+        <g id="routes"></g>
+
+        <!-- Cities (built by JS) -->
+        <g id="cities"></g>
+
+        <!-- Plane (built by JS) -->
+        <g id="planeGroup">
+          <!-- Simple plane shape, centered at 0,0, faces +X by default -->
+          <path id="plane" d="M -10 -1.5 L 0 -1.5 L 5 -6 L 8 -6 L 4.5 -1.5 L 11 -1.5 L 11 1.5 L 4.5 1.5 L 8 6 L 5 6 L 0 1.5 L -10 1.5 Z" transform="translate(-100,-100)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="country-list" id="countryList"></div>
+
+    <div class="map-legend">
+      <div class="legend-item"><span class="legend-dot origin"></span> Mundra (Origin)</div>
+      <div class="legend-item"><span class="legend-dot dest"></span> Destination Port</div>
+      <div class="legend-item"><span class="legend-line"></span> Reefer Route</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WHY ==================== -->
+<section class="why">
+  <div class="why-grid">
+    <div class="reveal">
+      <div class="section-label">Why Us</div>
+      <h2>Direct, accountable, <em>no drift</em>.</h2>
+    </div>
+    <div class="why-list">
+      <div class="why-item reveal"><div class="why-num">01</div><div><h3>Direct from our farms</h3><p>We own and operate the plantations. No broker, no intermediary trader. The fruit you receive is the fruit we grew.</p></div></div>
+      <div class="why-item reveal delay-1"><div class="why-num">02</div><div><h3>Hand-sorted Grade A+</h3><p>Every carton hand-sorted for finger length, curvature, finish and calibre. Never machine-graded leftovers.</p></div></div>
+      <div class="why-item reveal delay-2"><div class="why-num">03</div><div><h3>Speed to market</h3><p>Mundra is India's fastest container port. Container ships within 7–10 days of order; GCC in 4–7 days.</p></div></div>
+      <div class="why-item reveal"><div class="why-num">04</div><div><h3>Flexible packaging</h3><p>Bulk wholesale (13.5 / 18 kg) for traders. Retail-ready (5 / 7 kg) for hypermarkets. Custom labelling, your brand or ours.</p></div></div>
+      <div class="why-item reveal delay-1"><div class="why-num">05</div><div><h3>Complete documentation</h3><p>Full 9-document export pack on every shipment. No missing paperwork. No discharge delays.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner reveal">
+    <div class="section-label">Get In Touch</div>
+    <h2>Let's start a <em>conversation</em>.</h2>
+    <p>We respond to every serious trade enquiry within 12 hours.
+       Tell us your destination port, volume, carton size, and target ETA —
+       we'll send a formal proforma invoice within 24 hours.</p>
+    <div class="cta-row">
+      <a href="mailto:ysbhatia@trinovaoverseas.com" class="btn-primary">
+        Email Trade Desk
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+      <a href="tel:+918435145000" class="btn-secondary">+91 84351 45000</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="logo">Trinova <span>overseas</span></div>
+      <p>Premium Indian G-9 bananas. Farm to port. Direct from the Nimar belt of Madhya Pradesh to international importers worldwide.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Trade Desk</h4>
+      <a href="mailto:ysbhatia@trinovaoverseas.com">ysbhatia@trinovaoverseas.com</a>
+      <a href="tel:+918435145000">+91 84351 45000</a>
+      <p>Y. S. Bhatia · Director</p>
+    </div>
+    <div class="foot-col">
+      <h4>Locations</h4>
+      <p>HQ — Indore, MP</p>
+      <p>Farm — Barwani, Nimar</p>
+      <p>Port — Mundra (INMUN)</p>
+    </div>
+    <div class="foot-col">
+      <h4>Compliance</h4>
+      <p>FSSAI · APEDA · IEC</p>
+      <p>HACCP · GAP · GSO</p>
+      <p>Phyto · COO · BL</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div>© 2026 Trinova Overseas. All rights reserved.</div>
+    <div>Indore · Madhya Pradesh · India 452 001</div>
+  </div>
+</footer>
+
+<script>
+  /* ===== NAV ===== */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  /* ===== REVEAL ===== */
+  const revealIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        revealIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+
+  /* ===== COUNTERS ===== */
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 2200;
+    const start = performance.now();
+    const isLarge = target >= 1000;
+
+    function tick(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.floor(target * eased);
+      el.textContent = isLarge ? val.toLocaleString('en-IN') + suffix : val + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+      else if (el.closest('.metric.live')) startLiveTick(el, target, suffix);
+    }
+    requestAnimationFrame(tick);
+  }
+  function startLiveTick(el, base, suffix) {
+    let v = base;
+    setInterval(() => {
+      v += Math.floor(Math.random() * 5) + 2;
+      el.textContent = v.toLocaleString('en-IN') + suffix;
+    }, 2400);
+  }
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target);
+        counterIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.45 });
+  document.querySelectorAll('.counter').forEach(c => counterIO.observe(c));
+
+  /* ===== MAP ===== */
+  // SVG coordinates (1280 x 720 viewBox)
+  // India/Mundra origin point — placed on the western edge of India landmass
+  const SVG_W = 1280, SVG_H = 720;
+  const ORIGIN = { x: 870, y: 410, name: 'Mundra', country: 'India', code: 'INMUN' };
+
+  // Destinations spread across actual landmass positions on this stylized map
+  const DESTINATIONS = [
+    { x: 660, y: 420, name: 'Fujairah',     country: 'UAE',          code: 'AEFUJ', transit: '4–6 days' },
+    { x: 645, y: 405, name: 'Khor Fakkan',  country: 'UAE',          code: 'AEKLF', transit: '4–6 days' },
+    { x: 625, y: 425, name: 'Jebel Ali',    country: 'UAE',          code: 'AEJEA', transit: '5–7 days' },
+    { x: 695, y: 470, name: 'Salalah',      country: 'Oman',         code: 'OMSLL', transit: '5–7 days' },
+    { x: 660, y: 445, name: 'Sohar',        country: 'Oman',         code: 'OMSOH', transit: '4–6 days' },
+    { x: 565, y: 430, name: 'Jeddah',       country: 'Saudi Arabia', code: 'SAJED', transit: '7–9 days' },
+    { x: 615, y: 395, name: 'Dammam',       country: 'Saudi Arabia', code: 'SADMM', transit: '6–8 days' },
+    { x: 605, y: 380, name: 'Hamad',        country: 'Qatar',        code: 'QAHMD', transit: '6–8 days' },
+    { x: 590, y: 365, name: 'Shuwaikh',     country: 'Kuwait',       code: 'KWKWI', transit: '7–9 days' },
+    { x: 600, y: 388, name: 'Bahrain',      country: 'Bahrain',      code: 'BHKBS', transit: '7–9 days' },
+    { x: 350, y: 175, name: 'Rotterdam',    country: 'Europe',       code: 'NLRTM', transit: '21–25 days' },
+    { x: 1100, y: 430, name: 'Singapore',   country: 'Asia',         code: 'SGSIN', transit: '11–14 days' },
+  ];
+
+  const cityG = document.getElementById('cities');
+  const routeG = document.getElementById('routes');
+  const plane = document.getElementById('plane');
+  const infoCity = document.getElementById('infoCity');
+  const infoTransit = document.getElementById('infoTransit');
+  const countryList = document.getElementById('countryList');
+
+  function svgEl(tag, attrs = {}) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  }
+
+  // Build curved path between two points (lifted arc)
+  function curve(a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    const lift = Math.min(dist * 0.22, 90);
+    // Perpendicular lift (always upward in screen)
+    const mx = (a.x + b.x) / 2;
+    const my = (a.y + b.y) / 2 - lift;
+    return `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`;
+  }
+
+  // Origin dot
+  const originG = svgEl('g', { class: 'city-dot origin', transform: `translate(${ORIGIN.x},${ORIGIN.y})` });
+  originG.appendChild(svgEl('circle', { class: 'outer', r: 14, fill: '#b89968', opacity: 0.25 }));
+  originG.appendChild(svgEl('circle', { class: 'inner', r: 6, fill: '#b89968', stroke: '#faf6ec', 'stroke-width': 2 }));
+  const originLabel = svgEl('text', { class: 'city-label', x: 0, y: -22, 'text-anchor': 'middle' });
+  originLabel.textContent = 'MUNDRA · INDIA';
+  originG.appendChild(originLabel);
+  cityG.appendChild(originG);
+
+  // Destinations + routes + pills
+  DESTINATIONS.forEach((d, i) => {
+    // Route path
+    const path = svgEl('path', { d: curve(ORIGIN, d), class: 'route-line visible', 'data-i': i });
+    routeG.appendChild(path);
+
+    // City dot
+    const g = svgEl('g', { class: 'city-dot', transform: `translate(${d.x},${d.y})`, 'data-i': i });
+    g.appendChild(svgEl('circle', { class: 'pulse', r: 5, fill: '#3d4a35' }));
+    g.appendChild(svgEl('circle', { class: 'outer', r: 9, fill: '#3d4a35', opacity: 0.2 }));
+    g.appendChild(svgEl('circle', { class: 'inner', r: 4, fill: '#3d4a35', stroke: '#faf6ec', 'stroke-width': 1.5 }));
+    const lbl = svgEl('text', { class: 'city-label', x: 0, y: -14, 'text-anchor': 'middle' });
+    lbl.textContent = d.name.toUpperCase();
+    g.appendChild(lbl);
+    cityG.appendChild(g);
+
+    // Pill
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = 'country-pill';
+    pill.textContent = `${d.name} · ${d.country}`;
+    pill.dataset.i = i;
+    pill.setAttribute('aria-label', `Trace route from Mundra to ${d.name}, ${d.country}`);
+    countryList.appendChild(pill);
+  });
+
+  // Animation state
+  let activeIdx = 0;
+  let activePath = null;
+  let pathLength = 0;
+  let progress = 0;
+  let autoplay = true;
+  let lastUserInteraction = 0;
+
+  function setActive(i) {
+    activeIdx = i;
+    progress = 0;
+
+    document.querySelectorAll('.route-line').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.city-dot[data-i]').forEach(d => d.classList.remove('active'));
+    document.querySelectorAll('.country-pill').forEach(p => p.classList.remove('active'));
+
+    const path = document.querySelector(`.route-line[data-i="${i}"]`);
+    const dot = document.querySelector(`.city-dot[data-i="${i}"]`);
+    const pill = document.querySelector(`.country-pill[data-i="${i}"]`);
+    if (path) {
+      path.classList.add('active');
+      activePath = path;
+      pathLength = path.getTotalLength();
+    }
+    if (dot) dot.classList.add('active');
+    if (pill) pill.classList.add('active');
+
+    const d = DESTINATIONS[i];
+    infoCity.textContent = `${d.name} · ${d.country}`;
+    infoTransit.textContent = d.transit;
+  }
+
+  function flyLoop() {
+    if (!activePath) { requestAnimationFrame(flyLoop); return; }
+    progress += 0.0042;
+    if (progress >= 1) {
+      progress = 0;
+      // Auto-advance only if user hasn't interacted recently
+      if (autoplay && performance.now() - lastUserInteraction > 4000) {
+        setTimeout(() => {
+          const next = (activeIdx + 1) % DESTINATIONS.length;
+          setActive(next);
+        }, 700);
+      }
+      requestAnimationFrame(flyLoop);
+      return;
+    }
+    const point = activePath.getPointAtLength(pathLength * progress);
+    const aheadLen = Math.min(pathLength * (progress + 0.01), pathLength);
+    const ahead = activePath.getPointAtLength(aheadLen);
+    const angle = Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI;
+    plane.setAttribute('transform', `translate(${point.x}, ${point.y}) rotate(${angle})`);
+    requestAnimationFrame(flyLoop);
+  }
+
+  // User interactions
+  function userPick(i) {
+    lastUserInteraction = performance.now();
+    setActive(i);
+  }
+
+  document.querySelectorAll('.city-dot[data-i]').forEach(dot => {
+    dot.addEventListener('mouseenter', () => userPick(parseInt(dot.dataset.i, 10)));
+    dot.addEventListener('click', () => userPick(parseInt(dot.dataset.i, 10)));
+  });
+  document.querySelectorAll('.country-pill').forEach(pill => {
+    pill.addEventListener('mouseenter', () => userPick(parseInt(pill.dataset.i, 10)));
+    pill.addEventListener('click', () => userPick(parseInt(pill.dataset.i, 10)));
+  });
+
+  // Start when map enters viewport
+  const mapIO = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setActive(0);
+        flyLoop();
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+  mapIO.observe(document.querySelector('.map-svg-wrap'));
+</script>
+
+</body>
+</html>
